@@ -1,0 +1,8 @@
+name: Build Windows on: workflow_dispatch: push: branches: [main] jobs: build: runs-on: windows-latest steps: - name: Baixar 
+      projeto
+        uses: actions/checkout@v4 - name: Configurar Python uses: actions/setup-python@v5 with: python-version: '3.12' - name: 
+      Instalar dependências
+        run: pip install pygame==2.6.1 pyinstaller - name: Gerar executável run: pyinstaller --clean --noconfirm --onedir 
+        --windowed --name QuartoDeDespejo main.py
+      - name: Disponibilizar executável uses: actions/upload-artifact@v4 with: name: QuartoDeDespejo-Windows
+          path: dist/QuartoDeDespejo/
